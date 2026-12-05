@@ -34,7 +34,7 @@ Two models do the work: a Random Forest classifier for the crop and an XGBoost r
 
 ## Live demo
 
-**Live demo:** link coming soon. The new Streamlit Cloud deployment is being set up.
+The public link is coming soon. The new Streamlit Cloud deployment is being set up.
 
 ## Models and results
 
