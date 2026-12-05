@@ -1,119 +1,85 @@
-<div align="center">
+# Smart Agricultural Advisor
 
-# 🌾 Smart Agricultural Advisor
+A small machine-learning web app that recommends the best crop for a field and estimates the expected yield, based on soil, weather and water inputs.
 
-**Machine-learning web app that recommends the best crop to grow and estimates the expected yield from soil and weather data.**
+**Design (Figma):** [Smart Farm App](https://www.figma.com/design/oUtBdbkmRhP48lbWFfbiUk/Smart-Farm-App?node-id=140-1377) (private file, view access is required)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-2e9e5b?style=for-the-badge&logo=streamlit&logoColor=white)](https://smart-farm-ml.streamlit.app)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-Random_Forest-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-Regressor-1f7a45?style=for-the-badge)
-
-[**Open the app →**](https://smart-farm-ml.streamlit.app)
-
-</div>
-
-<!-- Add a screenshot: upload it to docs/screenshot.png, then remove these comment markers
-<p align="center"><img src="docs/screenshot.png" alt="App screenshot" width="85%"></p>
--->
-
----
+<p align="center">
+  <img src="docs/screenshot-form-filled.png" alt="Input form" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshot-result.png" alt="Recommendation result" width="260">
+</p>
 
 ## Overview
 
-Choosing the right crop depends on soil nutrients, acidity, temperature, humidity and rainfall. This project turns those readings into a clear recommendation in one click.
+Choosing a crop depends on soil nutrients, acidity, temperature, humidity, the season and the water source. The app takes these readings and returns:
 
-The app combines two independent models:
+- the **recommended crop**, with the top 3 candidates and a confidence score for each
+- an **estimated yield** in tonnes per hectare, shown against the range seen in the training data
+- a short note on **why** the crop fits (which inputs fall in that crop's typical range)
 
-| Task | Model | Output |
-|------|-------|--------|
-| Crop recommendation | Random Forest Classifier | Best crop, match %, and the top 3 candidates |
-| Yield estimation | XGBoost Regressor | Expected yield in tonnes per hectare |
+The app is a Streamlit page designed for a 375 px mobile screen. It also works on desktop.
 
-## Features
+## Models
 
-- Recommends one of **22 crops** with a confidence score and the top 3 alternatives
-- Estimates the **expected yield (t/ha)** and shows where it sits within the training range
-- Seven simple inputs: N, P, K, pH, temperature, humidity, rainfall, plus optional fertilizer amount
-- Warns when your inputs fall outside the range the yield model was trained on
-- Responsive interface that works on desktop and mobile
-- Robust loading: if the saved models don't match the server's library versions, the app retrains them automatically from the CSV files
+| Task | Model | Inputs | Result on held-out data |
+|------|-------|--------|-------------------------|
+| Crop recommendation | Random Forest (200 trees, depth 20) | Season, water source, soil type, pH, temperature, humidity, N, P, K | 98.47% accuracy, 57 crops |
+| Yield estimation | XGBoost Regressor (learning rate 0.3, 50 trees) | Fertilizer, temperature, N, P, K | R² 98.8%, mean absolute error 0.14 t/ha |
 
-## Model performance
+Both models are trained in `Smart_Agricultural_Advisor.ipynb`, which also compares Logistic Regression, Random Forest and XGBoost with cross-validation and grid search. `train.py` repeats the final training steps from the notebook and saves the models used by the app.
 
-Evaluated on a held-out 20% test split (`random_state=42`).
+### Datasets (`data/`)
 
-| Model | Metric | Result |
-|-------|--------|--------|
-| Random Forest (100 trees) | Accuracy | **99.55%** |
-| XGBoost (200 estimators, depth 6) | R² / MAE / RMSE | **0.988** / 0.138 / 0.212 |
+| File | Rows | Used for |
+|------|------|----------|
+| `Crop recommendation dataset.csv` | 57,000 | Crop recommendation |
+| `Crop Yiled with Soil and Weather.csv` | 2,596 (2,585 after removing duplicates) | Yield estimation (the target column is spelled `yeild` in the file, as in the original data) |
 
-## Datasets
+### Things to know
 
-| Dataset | File | Rows | Target |
-|---------|------|------|--------|
-| Crop recommendation | `Crop_recommendation.csv` | 2,200 | `label` (22 crops) |
-| Yield prediction | `Crop Yiled with Soil and Weather.csv` | 2,596 | `yield` (t/ha) |
-
-Crop recommendation features: `N`, `P`, `K` (kg/ha), `temperature` (°C), `humidity` (%), `ph`, `rainfall` (mm).
-Yield features: `Fertilizer` (kg/ha), `temp` (°C), `N`, `P`, `K`.
-
-The two datasets are independent (the recommendation data has no yield values, and the yield data has different features), so each model is trained separately and the app combines their outputs.
+- The yield model is independent of the crop model. It estimates yield from fertilizer, temperature, N, P and K only, and does not depend on which crop is recommended.
+- The yield dataset covers a narrow range (for example N from about 58 to 80). When the inputs fall outside it, the app shows a warning and the yield is a rough guide only.
+- Fertilizer is optional. If left empty, the dataset average (66.5) is used for the yield estimate.
 
 ## Project structure
 
 ```
-Smart_Agricultural_Advisor/
-├── app.py                              # Streamlit interface
-├── model_utils.py                      # Model loading / automatic retraining
-├── train.py                            # Train both models and save them
-├── Smart_Agricultural_Advisor.ipynb    # EDA, training and evaluation notebook
-├── Crop_recommendation.csv             # Crop recommendation dataset
-├── Crop Yiled with Soil and Weather.csv# Yield dataset
-├── rf_model.joblib                     # Trained Random Forest
-├── xgb_model.joblib                    # Trained XGBoost
-├── label_encoder.joblib                # Crop label encoder
-├── fert_mean.joblib                    # Default fertilizer value
-├── requirements.txt
-└── .streamlit/config.toml              # Theme
+app.py                                   Streamlit app
+train.py                                 Trains both models and writes models/
+crop_map.py                              Crop name clean-up used by the notebook and train.py
+Smart_Agricultural_Advisor.ipynb         Full analysis and model comparison
+data/                                    The two CSV datasets
+models/                                  Trained models and dropdown options
+docs/                                    Screenshots
+requirements.txt                         Python dependencies
+.streamlit/config.toml                   Streamlit theme
 ```
 
-## Getting started
+## Run locally
+
+Requires Python 3.10 or newer.
 
 ```bash
-# 1. Clone
 git clone https://github.com/YasminYaser/Smart_Agricultural_Advisor.git
 cd Smart_Agricultural_Advisor
-
-# 2. Install
 pip install -r requirements.txt
-
-# 3. Run
 streamlit run app.py
 ```
 
-### Retrain the models (optional)
+The trained models are included. To retrain them from the CSV files:
 
 ```bash
 python train.py
 ```
 
-This trains both models from the CSV files and saves them to `models/`.
-
-## Deployment
-
-The app is deployed on [Streamlit Community Cloud](https://streamlit.io/cloud):
-
-1. Push the repository to GitHub.
-2. Create a new app on Streamlit Cloud and select the repo, branch `main`, and file `app.py`.
-3. Under **Advanced settings**, choose Python 3.12, then deploy.
-
-## Limitations
-
-- The yield model was trained on a **separate, narrow dataset** (temperature 24–40 °C, N 59–80, P 18–25, K 15–22, fertilizer 50–80 kg/ha). Outside these ranges the estimate is only a rough guide, and the app says so.
-- The yield estimate is **not specific to the recommended crop**.
-- Recommendations are decision support, not a replacement for local agronomic advice.
-
 ## Tech stack
 
-Python · Streamlit · scikit-learn · XGBoost · pandas · NumPy · joblib
+Python, Streamlit, scikit-learn, XGBoost, pandas, joblib.
+
+## Team
+
+<!-- TEAM_PLACEHOLDER -->
+- Name 1
+- Name 2
+- Name 3
