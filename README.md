@@ -34,7 +34,7 @@ Two models do the work: a Random Forest classifier for the crop and an XGBoost r
 
 ## Live demo
 
-The public link is coming soon. The new Streamlit Cloud deployment is being set up.
+**[Open the app](https://smart-farm-ml.streamlit.app)**
 
 ## Models and results
 
