@@ -9,9 +9,10 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 BASE = Path(__file__).resolve().parent
-st.set_page_config(page_title="Smart Agricultural Advisor", page_icon="🌾", layout="centered")
+st.set_page_config(page_title="Smart Agricultural Advisor", page_icon="🌾", layout="wide")
 
 CSS = """
 <style>
@@ -19,7 +20,20 @@ CSS = """
 html, body, [class*="css"], .stApp, button, input, textarea { font-family: 'Cairo', sans-serif !important; }
 .stApp { background: #f6fbf7; }
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; height: 0; }
-.block-container { max-width: 430px; padding: 1.2rem 1rem 3rem; }
+.block-container { max-width: 1240px; padding: 1.2rem 1.2rem 3rem; }
+/* nested columns (inside the form) always stay side by side */
+div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; }
+/* outer layout: result first on phones, form left and result right on wide screens */
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) { flex-wrap:wrap !important; flex-direction:row !important; gap:24px !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) > div[data-testid="stColumn"] { flex:1 1 100% !important; width:100% !important; min-width:0 !important; }
+.placeholder { display:none; }
+@media (min-width: 900px) {
+  div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) { flex-wrap:nowrap !important; flex-direction:row-reverse !important; }
+  div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) > div[data-testid="stColumn"] { flex:1 1 0 !important; width:auto !important; }
+  .placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    min-height:420px; border:2px dashed #cfe5d5; border-radius:22px; color:#6b7f72; padding:24px; margin-top:6px; }
+  .placeholder .big { font-size:22px; }
+}
 .brand { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
 .brand .logo { width:52px; height:52px; border-radius:14px; background:#e3f1e7; display:flex;
   align-items:center; justify-content:center; font-size:30px; }
@@ -49,8 +63,8 @@ div[data-testid="stSegmentedControl"] button[aria-checked="true"], div[data-test
 div[data-testid="stSegmentedControl"] button { flex:1; }
 button[data-testid="stBaseButton-segmented_controlActive"] { background:#1f7a45 !important; color:#fff !important; border-color:#1f7a45 !important; }
 button[data-testid="stBaseButton-segmented_controlActive"] * { color:#fff !important; font-weight:800; }
-div[data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; gap:12px !important; }
-div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { min-width:0 !important; flex:1 1 0 !important; width:auto !important; }
+div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] { gap:12px !important; }
+div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { min-width:0 !important; flex:1 1 0 !important; width:auto !important; }
 div[data-testid="stCaptionContainer"] { margin-top:-6px; }
 div[data-testid="stNumberInput"] input { min-width:0; width:100%; }
 div[data-testid="stButtonGroup"] button[aria-checked="true"], div[data-testid="stButtonGroup"] button[kind="segmented_controlActive"],
@@ -212,6 +226,7 @@ def inputs_form():
     missing = [k for k in required if vals[k] in (None, "")]
     if st.button("Get Recommendation", disabled=bool(missing) or bad, width="stretch"):
         st.session_state["result"] = vals
+        st.session_state["scroll_top"] = True
         st.rerun()
     if missing and not bad:
         st.caption("Fill every field except Fertilizer to continue.")
@@ -220,11 +235,8 @@ def inputs_form():
 def result_view(v):
     top3, y, outside = predict(v)
     best, conf = top3[0]
-    md("""<div class="brand"><div class="logo">{LOGO}</div><div>
-      <div class="ar">المرشد الزراعي الذكي</div><div class="en">Smart Agricultural Advisor</div></div></div>
-      <div class="hero"><h1>Your recommendation<br>is ready</h1>
-      <p>Top crop, yield estimate and how confident the model is in each number.</p></div>""",
-                )
+    md("""<div class="hero"><h1>Your recommendation<br>is ready</h1>
+      <p>Top crop, yield estimate and how confident the model is in each number.</p></div>""")
     cells = [("N", fmt(v["n"])), ("P", fmt(v["p"])), ("K", fmt(v["k"])), ("pH", fmt(v["ph"])),
              ("Temp", f"{fmt(v['temp'])}°C"), ("Humidity", f"{fmt(v['hum'])}%"),
              ("Season", v["season"].capitalize()), ("Water", v["water"].capitalize()),
@@ -258,7 +270,18 @@ def result_view(v):
         st.rerun()
 
 
-if "result" in st.session_state:
-    result_view(st.session_state["result"])
-else:
-    inputs_form()
+res_col, form_col = st.columns(2)
+with res_col:
+    with st.container(key="resultcol"):
+        if "result" in st.session_state:
+            result_view(st.session_state["result"])
+            if st.session_state.pop("scroll_top", False):
+                components.html("<script>const m=window.parent.document.querySelector('section.stMain');"
+                                "if(m){m.scrollTo({top:0,behavior:'smooth'});}</script>", height=0)
+        else:
+            st.markdown('<div class="placeholder"><div class="big">Your recommendation will appear here</div>'
+                        '<p>Fill in the soil, weather and water data, then press Get Recommendation.</p></div>',
+                        unsafe_allow_html=True)
+with form_col:
+    with st.container(key="formcol"):
+        inputs_form()

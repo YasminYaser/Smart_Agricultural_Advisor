@@ -2,12 +2,16 @@
 
 A small machine-learning web app that recommends the best crop for a field and estimates the expected yield, based on soil, weather and water inputs.
 
-**Design (Figma):** [Smart Farm App](https://www.figma.com/design/oUtBdbkmRhP48lbWFfbiUk/Smart-Farm-App?node-id=140-1377) (private file, view access is required)
+**Desktop:** the form is on the left and the result appears on the right.
+
+<p align="center"><img src="docs/screenshot-desktop.png" alt="Desktop layout" width="95%"></p>
+
+**Phone:** the same page in a single column. The result appears at the top after pressing the button.
 
 <p align="center">
-  <img src="docs/screenshot-form-filled.png" alt="Input form" width="260">
+  <img src="docs/screenshot-form-filled.png" alt="Input form on a phone" width="260">
   &nbsp;&nbsp;
-  <img src="docs/screenshot-result.png" alt="Recommendation result" width="260">
+  <img src="docs/screenshot-result.png" alt="Recommendation result on a phone" width="260">
 </p>
 
 ## Overview
@@ -18,7 +22,21 @@ Choosing a crop depends on soil nutrients, acidity, temperature, humidity, the s
 - an **estimated yield** in tonnes per hectare, shown against the range seen in the training data
 - a short note on **why** the crop fits (which inputs fall in that crop's typical range)
 
-The app is a Streamlit page designed for a 375 px mobile screen. It also works on desktop.
+The app is a Streamlit page with a responsive layout: two columns on a laptop and a single column on a phone.
+
+## UI design (Figma)
+
+The interface was designed first in Figma for an iPhone 13 mini screen. The frames below are the mockup: they use placeholder numbers and slightly different field ranges. The app itself uses the real value ranges from the datasets and shows real model output.
+
+Figma file: [Smart Farm App](https://www.figma.com/design/oUtBdbkmRhP48lbWFfbiUk/Smart-Farm-App?node-id=140-1377)
+
+<p align="center">
+  <img src="docs/figma/1-empty.png" alt="Empty form" width="150">
+  <img src="docs/figma/2-filled.png" alt="Filled form" width="150">
+  <img src="docs/figma/3-error.png" alt="Validation error" width="150">
+  <img src="docs/figma/4-soil-type.png" alt="Soil type picker" width="150">
+  <img src="docs/figma/5-result.png" alt="Result screen" width="150">
+</p>
 
 ## Models
 
@@ -51,7 +69,7 @@ crop_map.py                              Crop name clean-up used by the notebook
 Smart_Agricultural_Advisor.ipynb         Full analysis and model comparison
 data/                                    The two CSV datasets
 models/                                  Trained models and dropdown options
-docs/                                    Screenshots
+docs/                                    App screenshots and the Figma design frames
 requirements.txt                         Python dependencies
 .streamlit/config.toml                   Streamlit theme
 ```
@@ -79,7 +97,8 @@ Python, Streamlit, scikit-learn, XGBoost, pandas, joblib.
 
 ## Team
 
-<!-- TEAM_PLACEHOLDER -->
-- Name 1
-- Name 2
-- Name 3
+- Yasmin Yaser Mohammed
+- Mirna Magdy Fawaid
+- Menna Khaled Abu Rizqa
+- Nader Yaser
+- Nour Abu Deif
