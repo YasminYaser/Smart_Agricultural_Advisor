@@ -1,0 +1,1702 @@
+{
+ "season": [
+  "autumn",
+  "spring",
+  "summer"
+ ],
+ "water_source": [
+  "irrigated",
+  "rainfed"
+ ],
+ "soil": [
+  "alluvial soil",
+  "black cotton soil",
+  "black soil",
+  "brown loamy soil",
+  "clay loamy soil",
+  "clay soil",
+  "cotton soil",
+  "deep soil",
+  "friable soil",
+  "heavy black soil",
+  "heavy soil",
+  "laterite soil",
+  "light loamy soil",
+  "light soil",
+  "loamy soil",
+  "medium black soil",
+  "red lateritic loamy soil",
+  "red loamy soil",
+  "red soil",
+  "rich red loamy soil",
+  "sandy clay loamy soil",
+  "sandy loamy soil",
+  "sandy soil",
+  "shallow black soil",
+  "silty clay loamy soil",
+  "silty loamy soil",
+  "well-drained deep loamy moist soil",
+  "well-drained loamy soil",
+  "well-drained soil"
+ ],
+ "ranges": {
+  "SOIL_PH": [
+   5.0,
+   9.0
+  ],
+  "TEMP": [
+   5.0,
+   47.0
+  ],
+  "RELATIVE_HUMIDITY": [
+   15.0,
+   100.0
+  ],
+  "N": [
+   20.0,
+   199.9
+  ],
+  "P": [
+   20.0,
+   100.0
+  ],
+  "K": [
+   20.0,
+   149.9
+  ]
+ },
+ "yield_input_ranges": {
+  "Fertilizer": [
+   49.7514355255106,
+   80.22389341335685
+  ],
+  "temp": [
+   23.7713100984753,
+   40.27248002454996
+  ],
+  "N": [
+   58.83946573456275,
+   80.21870450177731
+  ],
+  "P": [
+   17.723223305135086,
+   25.16217841378157
+  ],
+  "K": [
+   14.704882559717248,
+   22.06466576211174
+  ]
+ },
+ "yield_range": [
+  5.150745497368195,
+  12.337651203855431
+ ],
+ "yield_percentiles": {
+  "33": 7.430827542409,
+  "67": 9.54576023581477
+ },
+ "fertilizer_default": 66.5,
+ "crop_profile": {
+  "Apple Gourd": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    25.6,
+    29.4
+   ],
+   "RELATIVE_HUMIDITY": [
+    75.9,
+    84.0
+   ],
+   "N": [
+    63.8,
+    95.8
+   ],
+   "P": [
+    42.1,
+    58.2
+   ],
+   "K": [
+    42.190000000000005,
+    57.910000000000004
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Ash Gourd": {
+   "SOIL_PH": [
+    6.1,
+    6.6
+   ],
+   "TEMP": [
+    24.8,
+    30.3
+   ],
+   "RELATIVE_HUMIDITY": [
+    52.49,
+    72.3
+   ],
+   "N": [
+    63.89,
+    96.0
+   ],
+   "P": [
+    44.4,
+    75.51
+   ],
+   "K": [
+    64.4,
+    96.5
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Barnyard Millet": {
+   "SOIL_PH": [
+    5.7,
+    6.9
+   ],
+   "TEMP": [
+    20.0,
+    20.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.5,
+    19.5
+   ],
+   "N": [
+    41.89,
+    57.8
+   ],
+   "P": [
+    22.0,
+    37.8
+   ],
+   "K": [
+    22.3,
+    38.1
+   ],
+   "season": "autumn",
+   "water_source": "rainfed"
+  },
+  "Beetroot": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    18.3,
+    20.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    98.2,
+    99.8
+   ],
+   "N": [
+    63.8,
+    96.1
+   ],
+   "P": [
+    41.7,
+    57.9
+   ],
+   "K": [
+    41.9,
+    57.9
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Bell Pepper": {
+   "SOIL_PH": [
+    5.7,
+    6.9
+   ],
+   "TEMP": [
+    16.3,
+    28.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    90.5,
+    94.5
+   ],
+   "N": [
+    105.0,
+    144.0
+   ],
+   "P": [
+    43.4,
+    75.6
+   ],
+   "K": [
+    84.3,
+    115.6
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Bitter Gourd": {
+   "SOIL_PH": [
+    6.6,
+    7.0
+   ],
+   "TEMP": [
+    25.490000000000002,
+    29.5
+   ],
+   "RELATIVE_HUMIDITY": [
+    79.4,
+    90.6
+   ],
+   "N": [
+    63.78,
+    95.6
+   ],
+   "P": [
+    44.2,
+    76.7
+   ],
+   "K": [
+    63.8,
+    96.5
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Black Gram": {
+   "SOIL_PH": [
+    6.6,
+    7.6
+   ],
+   "TEMP": [
+    21.9,
+    39.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    17.1,
+    17.9
+   ],
+   "N": [
+    21.9,
+    38.0
+   ],
+   "P": [
+    22.0,
+    38.1
+   ],
+   "K": [
+    21.9,
+    38.410000000000004
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Bottle Gourd": {
+   "SOIL_PH": [
+    6.1,
+    6.6
+   ],
+   "TEMP": [
+    18.9,
+    26.1
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.0,
+    83.9
+   ],
+   "N": [
+    63.99,
+    95.7
+   ],
+   "P": [
+    44.690000000000005,
+    75.6
+   ],
+   "K": [
+    63.9,
+    95.7
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Cabbage": {
+   "SOIL_PH": [
+    6.1,
+    6.5
+   ],
+   "TEMP": [
+    8.8,
+    24.71
+   ],
+   "RELATIVE_HUMIDITY": [
+    91.1,
+    98.9
+   ],
+   "N": [
+    104.78999999999999,
+    144.7
+   ],
+   "P": [
+    64.4,
+    96.3
+   ],
+   "K": [
+    84.0,
+    116.52000000000001
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Carrot": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    15.4,
+    19.4
+   ],
+   "RELATIVE_HUMIDITY": [
+    61.0,
+    69.1
+   ],
+   "N": [
+    84.1,
+    116.4
+   ],
+   "P": [
+    63.4,
+    95.3
+   ],
+   "K": [
+    63.7,
+    95.81
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Castor": {
+   "SOIL_PH": [
+    5.3,
+    8.1
+   ],
+   "TEMP": [
+    22.5,
+    25.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    82.4,
+    98.1
+   ],
+   "N": [
+    43.8,
+    76.6
+   ],
+   "P": [
+    22.0,
+    37.81
+   ],
+   "K": [
+    22.3,
+    37.910000000000004
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Cauliflower": {
+   "SOIL_PH": [
+    6.5,
+    6.8
+   ],
+   "TEMP": [
+    7.4,
+    27.2
+   ],
+   "RELATIVE_HUMIDITY": [
+    95.5,
+    99.5
+   ],
+   "N": [
+    84.0,
+    116.4
+   ],
+   "P": [
+    42.0,
+    57.8
+   ],
+   "K": [
+    42.0,
+    57.7
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Chayote": {
+   "SOIL_PH": [
+    5.6,
+    6.4
+   ],
+   "TEMP": [
+    18.4,
+    21.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.08999999999999,
+    84.0
+   ],
+   "N": [
+    64.2,
+    96.2
+   ],
+   "P": [
+    41.9,
+    57.8
+   ],
+   "K": [
+    42.1,
+    58.0
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Chickpea": {
+   "SOIL_PH": [
+    5.6,
+    6.8
+   ],
+   "TEMP": [
+    21.0,
+    29.1
+   ],
+   "RELATIVE_HUMIDITY": [
+    60.0,
+    60.0
+   ],
+   "N": [
+    42.0,
+    58.3
+   ],
+   "P": [
+    21.9,
+    37.9
+   ],
+   "K": [
+    21.7,
+    37.7
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Chili Pepper": {
+   "SOIL_PH": [
+    6.1,
+    6.7
+   ],
+   "TEMP": [
+    23.6,
+    29.3
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.0,
+    84.1
+   ],
+   "N": [
+    105.6,
+    144.70999999999998
+   ],
+   "P": [
+    43.49,
+    76.1
+   ],
+   "K": [
+    84.2,
+    116.2
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Cluster Bean": {
+   "SOIL_PH": [
+    7.2,
+    8.4
+   ],
+   "TEMP": [
+    21.4,
+    24.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.08999999999999,
+    84.1
+   ],
+   "N": [
+    63.59,
+    95.71000000000001
+   ],
+   "P": [
+    41.8,
+    58.1
+   ],
+   "K": [
+    42.2,
+    57.71000000000001
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Cotton": {
+   "SOIL_PH": [
+    7.1,
+    7.9
+   ],
+   "TEMP": [
+    21.8,
+    29.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    72.2,
+    87.7
+   ],
+   "N": [
+    83.99,
+    116.3
+   ],
+   "P": [
+    41.9,
+    58.4
+   ],
+   "K": [
+    42.2,
+    58.0
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Cowpea": {
+   "SOIL_PH": [
+    5.2,
+    6.4
+   ],
+   "TEMP": [
+    20.8,
+    28.9
+   ],
+   "RELATIVE_HUMIDITY": [
+    50.4,
+    54.4
+   ],
+   "N": [
+    33.0,
+    56.71000000000001
+   ],
+   "P": [
+    22.39,
+    37.9
+   ],
+   "K": [
+    22.090000000000003,
+    37.9
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Cucumber": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    26.1,
+    34.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    61.0,
+    69.0
+   ],
+   "N": [
+    64.0,
+    95.8
+   ],
+   "P": [
+    42.0,
+    57.9
+   ],
+   "K": [
+    41.7,
+    58.2
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Drumstick": {
+   "SOIL_PH": [
+    6.6,
+    7.8
+   ],
+   "TEMP": [
+    26.2,
+    34.2
+   ],
+   "RELATIVE_HUMIDITY": [
+    75.9,
+    84.1
+   ],
+   "N": [
+    84.58999999999999,
+    116.51
+   ],
+   "P": [
+    42.2,
+    57.7
+   ],
+   "K": [
+    42.1,
+    58.0
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Eggplant": {
+   "SOIL_PH": [
+    6.1,
+    7.3
+   ],
+   "TEMP": [
+    19.2,
+    28.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    90.0,
+    90.0
+   ],
+   "N": [
+    104.7,
+    144.6
+   ],
+   "P": [
+    43.9,
+    76.21000000000001
+   ],
+   "K": [
+    84.08999999999999,
+    115.92000000000002
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Elephant Foot Yam": {
+   "SOIL_PH": [
+    5.6,
+    6.8
+   ],
+   "TEMP": [
+    26.0,
+    34.010000000000005
+   ],
+   "RELATIVE_HUMIDITY": [
+    80.6,
+    84.4
+   ],
+   "N": [
+    63.9,
+    96.3
+   ],
+   "P": [
+    42.1,
+    58.1
+   ],
+   "K": [
+    41.9,
+    58.2
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Finger Millet": {
+   "SOIL_PH": [
+    5.3,
+    7.8
+   ],
+   "TEMP": [
+    12.59,
+    25.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.5,
+    19.5
+   ],
+   "N": [
+    30.8,
+    39.010000000000005
+   ],
+   "P": [
+    21.0,
+    29.0
+   ],
+   "K": [
+    20.9,
+    29.0
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Foxtail Millet": {
+   "SOIL_PH": [
+    5.7,
+    6.8
+   ],
+   "TEMP": [
+    20.9,
+    28.2
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.6,
+    19.4
+   ],
+   "N": [
+    30.9,
+    39.0
+   ],
+   "P": [
+    21.0,
+    29.2
+   ],
+   "K": [
+    21.0,
+    29.0
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "French Bean": {
+   "SOIL_PH": [
+    5.6,
+    5.9
+   ],
+   "TEMP": [
+    11.7,
+    25.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.1,
+    84.0
+   ],
+   "N": [
+    63.1,
+    95.91000000000001
+   ],
+   "P": [
+    42.3,
+    57.9
+   ],
+   "K": [
+    41.79,
+    57.61000000000001
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Green Gram": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    26.090000000000003,
+    34.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    61.1,
+    68.9
+   ],
+   "N": [
+    22.1,
+    37.9
+   ],
+   "P": [
+    22.2,
+    37.9
+   ],
+   "K": [
+    22.1,
+    38.2
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Groundnut": {
+   "SOIL_PH": [
+    6.5,
+    7.0
+   ],
+   "TEMP": [
+    14.5,
+    43.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    65.0,
+    65.0
+   ],
+   "N": [
+    53.1,
+    76.5
+   ],
+   "P": [
+    41.7,
+    58.1
+   ],
+   "K": [
+    42.2,
+    58.0
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Horse Gram": {
+   "SOIL_PH": [
+    6.1,
+    7.3
+   ],
+   "TEMP": [
+    26.4,
+    38.3
+   ],
+   "RELATIVE_HUMIDITY": [
+    52.8,
+    77.0
+   ],
+   "N": [
+    41.690000000000005,
+    57.9
+   ],
+   "P": [
+    22.2,
+    37.81
+   ],
+   "K": [
+    21.7,
+    38.1
+   ],
+   "season": "spring",
+   "water_source": "rainfed"
+  },
+  "Jute": {
+   "SOIL_PH": [
+    6.1,
+    7.4
+   ],
+   "TEMP": [
+    25.3,
+    36.3
+   ],
+   "RELATIVE_HUMIDITY": [
+    72.0,
+    88.0
+   ],
+   "N": [
+    62.99,
+    95.5
+   ],
+   "P": [
+    32.3,
+    48.0
+   ],
+   "K": [
+    32.2,
+    47.8
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Kodo Millet": {
+   "SOIL_PH": [
+    5.6,
+    6.4
+   ],
+   "TEMP": [
+    25.2,
+    26.8
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.5,
+    19.5
+   ],
+   "N": [
+    31.0,
+    39.0
+   ],
+   "P": [
+    20.9,
+    28.9
+   ],
+   "K": [
+    21.2,
+    29.1
+   ],
+   "season": "autumn",
+   "water_source": "rainfed"
+  },
+  "Little Millet": {
+   "SOIL_PH": [
+    8.5,
+    8.9
+   ],
+   "TEMP": [
+    27.490000000000002,
+    38.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.5,
+    19.5
+   ],
+   "N": [
+    31.1,
+    38.910000000000004
+   ],
+   "P": [
+    21.2,
+    29.1
+   ],
+   "K": [
+    21.1,
+    29.0
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Maize": {
+   "SOIL_PH": [
+    5.6,
+    6.9
+   ],
+   "TEMP": [
+    19.0,
+    26.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    62.5,
+    82.7
+   ],
+   "N": [
+    125.28999999999999,
+    174.5
+   ],
+   "P": [
+    63.6,
+    87.01
+   ],
+   "K": [
+    63.4,
+    87.2
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Muskmelon": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    26.090000000000003,
+    33.910000000000004
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.0,
+    84.2
+   ],
+   "N": [
+    84.39,
+    116.3
+   ],
+   "P": [
+    42.3,
+    58.0
+   ],
+   "K": [
+    63.8,
+    95.71000000000001
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Okra": {
+   "SOIL_PH": [
+    6.1,
+    6.7
+   ],
+   "TEMP": [
+    24.3,
+    26.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    95.5,
+    99.4
+   ],
+   "N": [
+    105.69,
+    145.7
+   ],
+   "P": [
+    64.0,
+    95.3
+   ],
+   "K": [
+    85.0,
+    115.8
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Onion": {
+   "SOIL_PH": [
+    5.9,
+    6.4
+   ],
+   "TEMP": [
+    20.5,
+    24.5
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.1,
+    83.9
+   ],
+   "N": [
+    105.4,
+    143.70999999999998
+   ],
+   "P": [
+    44.09,
+    75.7
+   ],
+   "K": [
+    84.1,
+    116.0
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Pearl Millet": {
+   "SOIL_PH": [
+    5.7,
+    7.3
+   ],
+   "TEMP": [
+    15.49,
+    42.2
+   ],
+   "RELATIVE_HUMIDITY": [
+    81.5,
+    93.6
+   ],
+   "N": [
+    42.2,
+    58.1
+   ],
+   "P": [
+    22.2,
+    38.1
+   ],
+   "K": [
+    22.1,
+    37.9
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Peas": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    11.5,
+    27.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    72.39,
+    88.1
+   ],
+   "N": [
+    84.5,
+    116.2
+   ],
+   "P": [
+    42.0,
+    57.61000000000001
+   ],
+   "K": [
+    41.7,
+    57.8
+   ],
+   "season": "spring",
+   "water_source": "rainfed"
+  },
+  "Pigeon Pea": {
+   "SOIL_PH": [
+    6.6,
+    7.0
+   ],
+   "TEMP": [
+    19.3,
+    28.8
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.5,
+    80.5
+   ],
+   "N": [
+    42.0,
+    57.910000000000004
+   ],
+   "P": [
+    22.3,
+    38.1
+   ],
+   "K": [
+    22.3,
+    38.3
+   ],
+   "season": "spring",
+   "water_source": "rainfed"
+  },
+  "Proso Millet": {
+   "SOIL_PH": [
+    5.6,
+    6.8
+   ],
+   "TEMP": [
+    13.9,
+    42.010000000000005
+   ],
+   "RELATIVE_HUMIDITY": [
+    15.5,
+    19.5
+   ],
+   "N": [
+    31.0,
+    39.1
+   ],
+   "P": [
+    21.0,
+    28.9
+   ],
+   "K": [
+    21.090000000000003,
+    29.01
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Pumpkin": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    18.89,
+    26.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    61.0,
+    68.9
+   ],
+   "N": [
+    64.0,
+    95.71000000000001
+   ],
+   "P": [
+    43.8,
+    75.81
+   ],
+   "K": [
+    64.28999999999999,
+    96.4
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Radish": {
+   "SOIL_PH": [
+    5.6,
+    6.7
+   ],
+   "TEMP": [
+    10.8,
+    17.1
+   ],
+   "RELATIVE_HUMIDITY": [
+    95.5,
+    99.3
+   ],
+   "N": [
+    64.78999999999999,
+    95.9
+   ],
+   "P": [
+    42.1,
+    58.3
+   ],
+   "K": [
+    42.0,
+    58.0
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Rice": {
+   "SOIL_PH": [
+    5.3,
+    7.7
+   ],
+   "TEMP": [
+    22.290000000000003,
+    37.9
+   ],
+   "RELATIVE_HUMIDITY": [
+    61.9,
+    77.7
+   ],
+   "N": [
+    82.1,
+    98.0
+   ],
+   "P": [
+    41.8,
+    57.8
+   ],
+   "K": [
+    42.09,
+    57.9
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Ridge Gourd": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    25.9,
+    34.0
+   ],
+   "RELATIVE_HUMIDITY": [
+    76.0,
+    84.0
+   ],
+   "N": [
+    64.3,
+    95.9
+   ],
+   "P": [
+    44.59,
+    75.41000000000001
+   ],
+   "K": [
+    63.7,
+    95.61
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Sesame": {
+   "SOIL_PH": [
+    5.8,
+    7.8
+   ],
+   "TEMP": [
+    26.0,
+    33.9
+   ],
+   "RELATIVE_HUMIDITY": [
+    82.3,
+    98.1
+   ],
+   "N": [
+    22.2,
+    38.1
+   ],
+   "P": [
+    22.1,
+    38.2
+   ],
+   "K": [
+    21.7,
+    37.9
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Shallot": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    16.8,
+    24.1
+   ],
+   "RELATIVE_HUMIDITY": [
+    66.08999999999999,
+    74.1
+   ],
+   "N": [
+    63.9,
+    96.61
+   ],
+   "P": [
+    42.0,
+    58.3
+   ],
+   "K": [
+    41.7,
+    58.0
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Snake Gourd": {
+   "SOIL_PH": [
+    6.1,
+    6.6
+   ],
+   "TEMP": [
+    19.0,
+    26.2
+   ],
+   "RELATIVE_HUMIDITY": [
+    85.6,
+    89.5
+   ],
+   "N": [
+    64.28999999999999,
+    95.9
+   ],
+   "P": [
+    43.690000000000005,
+    76.0
+   ],
+   "K": [
+    64.1,
+    96.51
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Sorghum": {
+   "SOIL_PH": [
+    6.1,
+    7.310000000000002
+   ],
+   "TEMP": [
+    17.3,
+    37.81
+   ],
+   "RELATIVE_HUMIDITY": [
+    91.0,
+    99.2
+   ],
+   "N": [
+    62.1,
+    77.71000000000001
+   ],
+   "P": [
+    42.3,
+    58.0
+   ],
+   "K": [
+    41.7,
+    58.1
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Soybean": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    16.6,
+    30.4
+   ],
+   "RELATIVE_HUMIDITY": [
+    72.4,
+    89.51
+   ],
+   "N": [
+    53.39,
+    76.91000000000001
+   ],
+   "P": [
+    21.8,
+    37.8
+   ],
+   "K": [
+    22.4,
+    38.1
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Sugarbeet": {
+   "SOIL_PH": [
+    6.2,
+    7.8
+   ],
+   "TEMP": [
+    16.0,
+    24.1
+   ],
+   "RELATIVE_HUMIDITY": [
+    66.4,
+    78.5
+   ],
+   "N": [
+    105.1,
+    145.8
+   ],
+   "P": [
+    61.89,
+    78.01
+   ],
+   "K": [
+    61.89,
+    78.4
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Sugarcane": {
+   "SOIL_PH": [
+    6.6,
+    7.9
+   ],
+   "TEMP": [
+    21.7,
+    26.4
+   ],
+   "RELATIVE_HUMIDITY": [
+    66.6,
+    78.6
+   ],
+   "N": [
+    155.09,
+    194.70999999999998
+   ],
+   "P": [
+    63.8,
+    95.7
+   ],
+   "K": [
+    122.7,
+    146.8
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Sunflower": {
+   "SOIL_PH": [
+    6.6,
+    7.9
+   ],
+   "TEMP": [
+    20.4,
+    24.5
+   ],
+   "RELATIVE_HUMIDITY": [
+    81.9,
+    96.5
+   ],
+   "N": [
+    44.39,
+    76.1
+   ],
+   "P": [
+    22.0,
+    38.0
+   ],
+   "K": [
+    22.19,
+    37.510000000000005
+   ],
+   "season": "autumn",
+   "water_source": "irrigated"
+  },
+  "Sweet Potato": {
+   "SOIL_PH": [
+    5.8,
+    6.6
+   ],
+   "TEMP": [
+    21.5,
+    25.4
+   ],
+   "RELATIVE_HUMIDITY": [
+    85.5,
+    89.5
+   ],
+   "N": [
+    83.8,
+    115.81
+   ],
+   "P": [
+    42.4,
+    57.7
+   ],
+   "K": [
+    42.0,
+    57.8
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Tapioca": {
+   "SOIL_PH": [
+    5.69,
+    6.9
+   ],
+   "TEMP": [
+    25.4,
+    28.6
+   ],
+   "RELATIVE_HUMIDITY": [
+    51.1,
+    58.910000000000004
+   ],
+   "N": [
+    64.8,
+    96.31
+   ],
+   "P": [
+    41.99,
+    58.0
+   ],
+   "K": [
+    41.99,
+    57.9
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Tomato": {
+   "SOIL_PH": [
+    6.6,
+    7.4
+   ],
+   "TEMP": [
+    19.090000000000003,
+    28.51
+   ],
+   "RELATIVE_HUMIDITY": [
+    75.9,
+    84.1
+   ],
+   "N": [
+    105.08999999999999,
+    145.70999999999998
+   ],
+   "P": [
+    43.8,
+    75.8
+   ],
+   "K": [
+    83.8,
+    116.31
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Watermelon": {
+   "SOIL_PH": [
+    6.2,
+    7.4
+   ],
+   "TEMP": [
+    24.3,
+    26.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    75.9,
+    83.9
+   ],
+   "N": [
+    83.39,
+    115.5
+   ],
+   "P": [
+    42.2,
+    57.9
+   ],
+   "K": [
+    63.9,
+    96.4
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  },
+  "Wheat": {
+   "SOIL_PH": [
+    6.1,
+    6.9
+   ],
+   "TEMP": [
+    21.3,
+    23.7
+   ],
+   "RELATIVE_HUMIDITY": [
+    51.2,
+    59.0
+   ],
+   "N": [
+    84.2,
+    116.3
+   ],
+   "P": [
+    41.9,
+    58.0
+   ],
+   "K": [
+    41.9,
+    58.2
+   ],
+   "season": "spring",
+   "water_source": "irrigated"
+  },
+  "Yardlong Bean": {
+   "SOIL_PH": [
+    5.6,
+    6.0
+   ],
+   "TEMP": [
+    21.0,
+    28.9
+   ],
+   "RELATIVE_HUMIDITY": [
+    75.9,
+    84.0
+   ],
+   "N": [
+    63.7,
+    95.8
+   ],
+   "P": [
+    41.9,
+    58.1
+   ],
+   "K": [
+    41.89,
+    57.7
+   ],
+   "season": "summer",
+   "water_source": "irrigated"
+  }
+ },
+ "metrics": {
+  "crop_accuracy": 98.47,
+  "yield_r2": 98.8,
+  "yield_mae": 0.14
+ }
+}
