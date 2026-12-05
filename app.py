@@ -20,26 +20,37 @@ CSS = """
 html, body, [class*="css"], .stApp, button, input, textarea { font-family: 'Cairo', sans-serif !important; }
 .stApp { background: #f6fbf7; }
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; height: 0; }
-.block-container { max-width: 1240px; padding: 1.2rem 1.2rem 3rem; }
-/* nested columns (inside the form) always stay side by side */
-div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; }
-/* outer layout: result first on phones, form left and result right on wide screens */
-div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) { flex-wrap:wrap !important; flex-direction:row !important; gap:24px !important; }
-div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) > div[data-testid="stColumn"] { flex:1 1 100% !important; width:100% !important; min-width:0 !important; }
-.placeholder { display:none; }
-@media (min-width: 900px) {
-  div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) { flex-wrap:nowrap !important; flex-direction:row-reverse !important; }
-  div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .st-key-formcol) > div[data-testid="stColumn"] { flex:1 1 0 !important; width:auto !important; }
-  .placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-    min-height:420px; border:2px dashed #cfe5d5; border-radius:22px; color:#6b7f72; padding:24px; margin-top:6px; }
-  .placeholder .big { font-size:22px; }
+.block-container { max-width: 1180px; padding: 1.4rem 1.4rem 3rem; }
+/* one column: form on top, result below; side by side only the small pairs */
+div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] { gap:12px !important; }
+@media (max-width: 899px) {
+  div[data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; }
+  div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { flex:1 1 100% !important; width:100% !important; min-width:0 !important; }
 }
+@media (min-width: 900px) {
+  div[data-testid="stNumberInput"] input { font-size:26px; }
+  div[data-testid="stNumberInput"] [data-baseweb="input"] { min-height:58px; }
+  div[data-testid="stNumberInput"] label p, div[data-testid="stSelectbox"] label p { font-size:16px; }
+  div[data-testid="stCaptionContainer"] p { font-size:14px; }
+  .hero { padding:28px 30px; }
+  .hero h1 { font-size:34px; }
+  .hero p { font-size:16px; }
+  .sec { font-size:21px; }
+  .sec .ic { width:44px; height:44px; font-size:24px; }
+  .card { padding:22px; }
+  .card h4 { font-size:21px; }
+  .grid { gap:12px; }
+  .cell .v { font-size:19px; }
+  .big { font-size:38px; }
+}
+.placeholder { border:2px dashed #cfe5d5; border-radius:22px; color:#6b7f72; padding:22px; margin-top:6px; text-align:center; }
+.placeholder .big { font-size:20px; color:#1f7a45; }
 .brand { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
 .brand .logo { width:52px; height:52px; border-radius:14px; background:#e3f1e7; display:flex;
   align-items:center; justify-content:center; font-size:30px; }
 .brand .ar { font-size:22px; font-weight:800; color:#14301f; line-height:1.2; }
 .brand .en { font-size:14px; color:#6b7f72; line-height:1.2; }
-.hero { background:linear-gradient(135deg,#0f4223 0%,#2d7a4d 100%); color:#fff; border-radius:22px;
+.hero { background:#24593c; color:#fff; border-radius:22px;
   padding:20px 22px; margin-bottom:16px; }
 .hero h1 { color:#fff; font-size:27px; font-weight:800; line-height:1.15; margin:0 0 10px; padding:0; }
 .hero p { margin:0; font-size:14px; opacity:.95; }
@@ -72,14 +83,15 @@ div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_cont
 div[data-testid="stButtonGroup"] button[aria-checked="true"] *, div[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] * { color:#fff !important; font-weight:800; }
 div[data-testid="stButtonGroup"] button { flex:1; border-radius:14px !important; min-height:44px; background:#fff; border:1px solid #dcebe0; }
 /* primary button */
-div.stButton > button { width:100%; background:#1f7a45; color:#fff; border:none; border-radius:999px;
-  height:56px; font-size:19px; font-weight:800; }
+div.stButton > button { width:100%; background:#1f7a45; color:#fff; border:none; border-radius:16px;
+  height:64px; font-size:21px; font-weight:800; }
 div.stButton > button:hover { background:#17653a; color:#fff; }
 div.stButton > button:disabled { background:#a9c9b5; color:#fff; }
 .err { color:#d23f3f; font-size:13px; margin:-8px 0 8px 6px; }
 /* result */
 .card { background:#fff; border:1px solid #dcebe0; border-radius:22px; padding:16px; margin-bottom:14px; }
 .card h4 { margin:0 0 2px; font-size:18px; color:#14301f; }
+div[data-testid="stHeaderActionElements"] { display:none !important; }
 .card .sub { color:#6b7f72; font-size:13px; margin-bottom:10px; }
 .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .cell { background:#ebf5ee; border-radius:14px; padding:8px 10px; }
@@ -88,7 +100,7 @@ div.stButton > button:disabled { background:#a9c9b5; color:#fff; }
 .big { text-align:center; font-size:32px; font-weight:800; color:#1f7a45; line-height:1.2; }
 .conf { text-align:center; font-size:13px; color:#6b7f72; margin-bottom:10px; }
 .row { display:flex; align-items:center; gap:10px; margin:6px 0; font-size:15px; color:#14301f; }
-.row .n { width:92px; } .row .p { width:44px; text-align:right; color:#6b7f72; }
+.row .n { width:126px; } .row .p { width:44px; text-align:right; color:#6b7f72; }
 .bar { flex:1; height:10px; border-radius:6px; background:#e6efe9; overflow:hidden; }
 .bar > span { display:block; height:100%; background:#4caf50; border-radius:6px; }
 .gauge { position:relative; height:12px; border-radius:6px; background:linear-gradient(90deg,#f0c43f,#7cb342,#2d7a4d); margin:12px 0 4px; }
@@ -102,17 +114,18 @@ div.stButton > button:disabled { background:#a9c9b5; color:#fff; }
 st.markdown(CSS, unsafe_allow_html=True)
 
 def icon(size):
-    return ('<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="#1f7a45" stroke-width="2" '
-            'stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14C12 9 8 6 4 6c0 5 3 8 8 8z"/>'
-            '<path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 8z"/></svg>' % (size, size))
+    """Emoji icon in the light-green tile, as in the Figma design."""
+    return '<span style="font-size:%dpx;line-height:1">🌽</span>' % size
 
 
 def md(text):
-    st.markdown(text.replace("{LOGO}", icon(30)).replace("{LEAF}", icon(22)).replace("{SUN}", SUN), unsafe_allow_html=True)
+    st.markdown(text.replace("{LOGO}", icon(30)).replace("{LEAF}", LEAF).replace("{SUN}", SUN), unsafe_allow_html=True)
 
 
-SUN = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f7a45" stroke-width="2" stroke-linecap="round">'
-       '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+LEAF = '<span style="font-size:22px;line-height:1">🌱</span>'
+SUN = '<span style="font-size:22px;line-height:1">⛅</span>'
+CORN = '<span style="font-size:40px;line-height:1.1">🌽</span>'
+
 
 
 
@@ -129,6 +142,29 @@ R = OPTS["ranges"]
 SOIL_LABELS = {s: (s[:-5] if s.endswith(" soil") else s).capitalize() for s in OPTS["soil"]}
 if len(set(SOIL_LABELS.values())) != len(SOIL_LABELS):
     SOIL_LABELS = {s: s.capitalize() for s in OPTS["soil"]}
+
+
+CROP_EMOJI = {
+    "Apple Gourd": "🍈", "Ash Gourd": "🍈", "Barnyard Millet": "🌾", "Beetroot": "🍠",
+    "Bell Pepper": "🫑", "Bitter Gourd": "🥒", "Black Gram": "🫘", "Bottle Gourd": "🥒",
+    "Cabbage": "🥬", "Carrot": "🥕", "Castor": "🌿", "Cauliflower": "🥦", "Chayote": "🥒",
+    "Chickpea": "🫘", "Chili Pepper": "🌶️", "Cluster Bean": "🫘", "Cotton": "🧵",
+    "Cowpea": "🫘", "Cucumber": "🥒", "Drumstick": "🌿", "Eggplant": "🍆",
+    "Elephant Foot Yam": "🍠", "Finger Millet": "🌾", "Foxtail Millet": "🌾",
+    "French Bean": "🫘", "Green Gram": "🫘", "Groundnut": "🥜", "Horse Gram": "🫘",
+    "Jute": "🌿", "Kodo Millet": "🌾", "Little Millet": "🌾", "Maize": "🌽",
+    "Muskmelon": "🍈", "Okra": "🥬", "Onion": "🧅", "Pearl Millet": "🌾", "Peas": "🫛",
+    "Pigeon Pea": "🫘", "Proso Millet": "🌾", "Pumpkin": "🎃", "Radish": "🥕", "Rice": "🌾",
+    "Ridge Gourd": "🥒", "Sesame": "🌰", "Shallot": "🧅", "Snake Gourd": "🥒",
+    "Sorghum": "🌾", "Soybean": "🫘", "Sugarbeet": "🍠", "Sugarcane": "🎋",
+    "Sunflower": "🌻", "Sweet Potato": "🍠", "Tapioca": "🍠", "Tomato": "🍅",
+    "Watermelon": "🍉", "Wheat": "🌾", "Yardlong Bean": "🫘",
+}
+
+
+def crop_emoji(name):
+    """Emoji for a crop; a wheat sheaf for anything without a good match."""
+    return CROP_EMOJI.get(name, "🌾")
 
 
 def fmt(x):
@@ -186,10 +222,10 @@ def inputs_form():
       <div class="sec"><div class="ic">{LEAF}</div>Soil data</div>""")
     vals, bad = {}, False
 
-    def num(col, key, label, rng, step, container):
+    def num(col, key, label, rng, step, container, default):
         nonlocal bad
         with container:
-            v = st.number_input(f"{label}", value=None, placeholder="—", step=step, key=key,
+            v = st.number_input(f"{label}", value=default, placeholder="—", step=step, key=key,
                                 format="%.1f" if step < 1 else "%d")
             st.caption(f"{fmt(rng[0])} – {fmt(rng[1])}")
             if v is not None and not rng[0] <= v <= rng[1]:
@@ -197,27 +233,27 @@ def inputs_form():
                 bad = True
             vals[key] = v
 
-    a, b = st.columns(2)
-    num("N", "n", "N: Nitrogen", R["N"], 1, a)
-    num("P", "p", "P: Phosphorus", R["P"], 1, b)
-    a, b = st.columns(2)
-    num("K", "k", "K: Potassium", R["K"], 1, a)
-    num("SOIL_PH", "ph", "pH: Soil pH", R["SOIL_PH"], 0.1, b)
+    a, b, c = st.columns(3)
+    num("N", "n", "N — Nitrogen", R["N"], 1, a, 90)
+    num("P", "p", "P — Phosphorus", R["P"], 1, b, 42)
+    num("K", "k", "K — Potassium", R["K"], 1, c, 43)
     md('<div class="sec"><div class="ic">{SUN}</div>Weather, water &amp; soil</div>')
-    a, b = st.columns(2)
-    num("TEMP", "temp", "Temperature °C", R["TEMP"], 0.5, a)
-    num("RELATIVE_HUMIDITY", "hum", "Humidity %", R["RELATIVE_HUMIDITY"], 1, b)
-    vals["season"] = st.segmented_control("Season", OPTS["season"], format_func=str.capitalize,
+    a, b, c = st.columns(3)
+    num("SOIL_PH", "ph", "pH — Soil pH", R["SOIL_PH"], 0.1, a, 6.5)
+    num("TEMP", "temp", "Temperature °C", R["TEMP"], 0.5, b, 21.0)
+    num("RELATIVE_HUMIDITY", "hum", "Humidity %", R["RELATIVE_HUMIDITY"], 1, c, 82)
+    vals["season"] = st.segmented_control("Season", OPTS["season"], default="autumn", format_func=str.capitalize,
                                           key="season", width="stretch")
-    vals["water"] = st.segmented_control("Water source", OPTS["water_source"], format_func=str.capitalize,
-                                         key="water", width="stretch")
+    vals["water"] = st.segmented_control("Water source", OPTS["water_source"], default="irrigated",
+                                         format_func=str.capitalize, key="water", width="stretch")
     a, b = st.columns(2)
     with a:
-        vals["soil"] = st.selectbox("Soil type", OPTS["soil"], index=None, placeholder="—",
+        alluvial = next((i for i, s in enumerate(OPTS["soil"]) if SOIL_LABELS[s].lower() == "alluvial"), 0)
+        vals["soil"] = st.selectbox("Soil type", OPTS["soil"], index=alluvial,
                                     format_func=SOIL_LABELS.get, key="soil")
         st.caption(f"{len(OPTS['soil'])} soil types")
     with b:
-        f = st.number_input("Fertilizer", value=None, placeholder=f"{OPTS['fertilizer_default']}", step=1.0,
+        f = st.number_input("Fertilizer", value=float(OPTS["fertilizer_default"]), step=1.0,
                             key="fert", format="%.1f")
         st.caption("Optional")
         vals["fert"] = OPTS["fertilizer_default"] if f is None else f
@@ -241,13 +277,15 @@ def result_view(v):
              ("Temp", f"{fmt(v['temp'])}°C"), ("Humidity", f"{fmt(v['hum'])}%"),
              ("Season", v["season"].capitalize()), ("Water", v["water"].capitalize()),
              ("Soil", SOIL_LABELS[v["soil"]])]
-    st.markdown('<div class="card"><h4>Your inputs</h4><div class="sub">What we used to run the models</div><div class="grid">'
-                + "".join(f'<div class="cell"><div class="k">{k}</div><div class="v">{html.escape(val)}</div></div>'
-                          for k, val in cells) + "</div></div>", unsafe_allow_html=True)
-    rows = "".join(f'<div class="row"><div class="n">{html.escape(n)}</div><div class="bar"><span style="width:{max(p, 0.6):.1f}%"></span></div>'
+    md('<div class="card"><h4>{LEAF} Your inputs</h4><div class="sub">What we used to run the models</div><div class="grid">'
+       + "".join(f'<div class="cell"><div class="k">{k}</div><div class="v">{html.escape(val)}</div></div>'
+                 for k, val in cells) + "</div></div>")
+    rows = "".join(f'<div class="row"><div class="n">{crop_emoji(n)} {html.escape(n)}</div>'
+                   f'<div class="bar"><span style="width:{max(p, 0.6):.1f}%"></span></div>'
                    f'<div class="p">{p:.1f}%</div></div>' for n, p in top3)
-    st.markdown(f'<div class="card"><div class="eyebrow">Recommended crop</div><div class="big">{html.escape(best)}</div>'
-                f'<div class="conf">{conf:.0f}% confidence match</div>{rows}</div>', unsafe_allow_html=True)
+    md(f'<div class="card"><div class="eyebrow">Recommended crop</div>'
+       f'<div class="big">{crop_emoji(best)} {html.escape(best)}</div>'
+       f'<div class="conf">{conf:.0f}% confidence match</div>{rows}</div>')
     lo, hi = OPTS["yield_range"]
     pos = min(max((y - lo) / (hi - lo), 0), 1) * 100
     p33, p67 = OPTS["yield_percentiles"]["33"], OPTS["yield_percentiles"]["67"]
@@ -262,7 +300,7 @@ def result_view(v):
                     f'{html.escape(", ".join(outside))}. Your values are outside it, so treat the yield as a rough guide.</div>',
                     unsafe_allow_html=True)
     m = OPTS["metrics"]
-    st.markdown(f'<div class="card"><h4>How reliable is it?</h4><div class="sub">Crop model accuracy {m["crop_accuracy"]}% on held-out data. '
+    st.markdown(f'<div class="card"><h4>How reliable is the yield estimate?</h4><div class="sub">Crop model accuracy {m["crop_accuracy"]}% on held-out data. '
                 f'Yield model R² {m["yield_r2"]}%, average error {m["yield_mae"]} t/ha. Yield is not the yield of the recommended crop: '
                 f'it is estimated from fertilizer, temperature, N, P and K only.</div></div>', unsafe_allow_html=True)
     if st.button("New recommendation", width="stretch"):
@@ -270,18 +308,16 @@ def result_view(v):
         st.rerun()
 
 
-res_col, form_col = st.columns(2)
-with res_col:
+with st.container(key="formcol"):
+    inputs_form()
+
+if "result" in st.session_state:
     with st.container(key="resultcol"):
-        if "result" in st.session_state:
-            result_view(st.session_state["result"])
-            if st.session_state.pop("scroll_top", False):
-                components.html("<script>const m=window.parent.document.querySelector('section.stMain');"
-                                "if(m){m.scrollTo({top:0,behavior:'smooth'});}</script>", height=0)
-        else:
-            st.markdown('<div class="placeholder"><div class="big">Your recommendation will appear here</div>'
-                        '<p>Fill in the soil, weather and water data, then press Get Recommendation.</p></div>',
-                        unsafe_allow_html=True)
-with form_col:
-    with st.container(key="formcol"):
-        inputs_form()
+        result_view(st.session_state["result"])
+        if st.session_state.pop("scroll_top", False):
+            components.html("<script>const m=window.parent.document.querySelector('section.stMain');"
+                            "if(m){m.scrollTo({top:0,behavior:'smooth'});}</script>", height=0)
+else:
+    st.markdown('<div class="placeholder"><div class="big">Your recommendation will appear here</div>'
+                '<p>Fill in the soil, weather and water data, then press Get Recommendation.</p></div>',
+                unsafe_allow_html=True)
